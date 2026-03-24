@@ -1,13 +1,361 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>review-analysis</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <title>Revlytics Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-icon">
+        <i data-lucide="activity"></i>
+      </div>
+      <span class="logo-text">Revlytics</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active">
+        <i data-lucide="layout-dashboard"></i> Dashboard
+        <div class="nav-active-bar"></div>
+      </a>
+      <a href="#" class="nav-item">
+        <i data-lucide="message-square"></i> All Reviews
+      </a>
+      <a href="#" class="nav-item">
+        <i data-lucide="trending-up"></i> Analytics
+      </a>
+      <a href="#" class="nav-item">
+        <i data-lucide="users"></i> Customers
+      </a>
+      <a href="#" class="nav-item">
+        <i data-lucide="settings"></i> Settings
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Decorative Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="search-container">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="text" placeholder="Search reviews, trends, or platforms..." class="search-input">
+        <div class="search-shortcut">
+          <i data-lucide="command" style="width: 12px; height: 12px;"></i> K
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn">
+          <i data-lucide="bell"></i>
+          <span class="notification-dot"></span>
+        </button>
+        <div class="user-avatar">
+          <img src="https://ui-avatars.com/api/?name=Admin+User&background=0F4C3A&color=F8FAFC&rounded=true" alt="Admin">
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-body">
+      
+      <div class="page-header">
+        <h1>Performance Overview</h1>
+        <p>Customer sentiment metrics across all platforms.</p>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <!-- Stat 1 -->
+        <div class="card stat-card group">
+          <div class="stat-orb bg-primary"></div>
+          <div class="stat-header">
+            <div class="stat-icon icon-primary"><i data-lucide="message-square"></i></div>
+            <span class="badge badge-positive"><i data-lucide="trending-up" class="mini-icon"></i> +12%</span>
+          </div>
+          <h3>10,000</h3>
+          <p>Total Reviews</p>
+        </div>
+        
+        <!-- Stat 2 -->
+        <div class="card stat-card group">
+          <div class="stat-orb bg-positive"></div>
+          <div class="stat-header">
+            <div class="stat-icon icon-positive"><i data-lucide="check-circle-2"></i></div>
+          </div>
+          <h3>68%</h3>
+          <div class="stat-split-header"><p>Positive</p></div>
+          <div class="progress-bar"><div class="progress-fill fill-positive" style="width: 68%;"></div></div>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="card stat-card group">
+          <div class="stat-orb bg-tertiary"></div>
+          <div class="stat-header">
+            <div class="stat-icon icon-tertiary"><i data-lucide="activity"></i></div>
+          </div>
+          <h3>20%</h3>
+          <div class="stat-split-header"><p>Neutral</p></div>
+          <div class="progress-bar"><div class="progress-fill fill-tertiary" style="width: 20%;"></div></div>
+        </div>
+
+        <!-- Stat 4 -->
+        <div class="card stat-card group">
+          <div class="stat-orb bg-negative"></div>
+          <div class="stat-header">
+            <div class="stat-icon icon-negative"><i data-lucide="thumbs-down"></i></div>
+          </div>
+          <h3>12%</h3>
+          <div class="stat-split-header"><p>Negative</p></div>
+          <div class="progress-bar"><div class="progress-fill fill-negative" style="width: 12%;"></div></div>
+        </div>
+      </div>
+
+      <!-- Charts & Insights -->
+      <div class="charts-grid">
+        <!-- Area Chart Placeholder (CSS Visual) -->
+        <div class="card chart-card trend-chart">
+          <div class="card-header">
+            <div>
+              <h3>Review Volume Trends</h3>
+              <p>Daily breakdown by platform</p>
+            </div>
+            <select class="dropdown-fancy">
+              <option>Last 7 Days</option>
+              <option>Last 30 Days</option>
+            </select>
+          </div>
+          <div class="chart-visual">
+            <!-- Simulated CSS Chart Bars for pure HTML fallback -->
+            <div class="css-chart-grid">
+              <div class="css-bar-group">
+                <div class="css-bar b-pri" style="height: 40%;"></div>
+                <div class="css-bar b-sec" style="height: 24%;"></div>
+              </div>
+              <div class="css-bar-group">
+                <div class="css-bar b-pri" style="height: 30%;"></div>
+                <div class="css-bar b-sec" style="height: 14%;"></div>
+              </div>
+              <div class="css-bar-group">
+                <div class="css-bar b-pri" style="height: 55%;"></div>
+                <div class="css-bar b-sec" style="height: 38%;"></div>
+              </div>
+              <div class="css-bar-group">
+                <div class="css-bar b-pri" style="height: 45%;"></div>
+                <div class="css-bar b-sec" style="height: 39%;"></div>
+              </div>
+              <div class="css-bar-group">
+                <div class="css-bar b-pri" style="height: 60%;"></div>
+                <div class="css-bar b-sec" style="height: 48%;"></div>
+              </div>
+              <div class="css-bar-group">
+                <div class="css-bar b-pri" style="height: 80%;"></div>
+                <div class="css-bar b-sec" style="height: 38%;"></div>
+              </div>
+              <div class="css-bar-group">
+                <div class="css-bar b-pri" style="height: 75%;"></div>
+                <div class="css-bar b-sec" style="height: 43%;"></div>
+              </div>
+            </div>
+            <div class="css-chart-labels">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="chart-legend">
+              <span class="l-pri"><span class="dot d-pri"></span>Amazon</span>
+              <span class="l-sec"><span class="dot d-sec"></span>Flipkart</span>
+              <span class="l-ter"><span class="dot d-ter"></span>Shopify</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sentiment Pie Placeholder (CSS) -->
+        <div class="card chart-card pie-chart-card">
+          <div class="card-header center">
+            <h3>Sentiment Split</h3>
+            <p>Total proportion of feedback</p>
+          </div>
+          <div class="pie-visual-container">
+            <div class="css-donut-chart">
+              <div class="donut-center">
+                <h2>68%</h2>
+                <p>POSITIVE</p>
+              </div>
+            </div>
+          </div>
+          <div class="chart-legend pie-legend">
+            <span><span class="dot d-pri"></span>Positive</span>
+            <span><span class="dot d-sec"></span>Neutral</span>
+            <span><span class="dot d-ter"></span>Negative</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Insights -->
+      <div class="card insights-card">
+        <div class="card-header flex-align mb-1">
+          <div class="icon-square"><i data-lucide="activity"></i></div>
+          <div>
+            <h3>AI Driven Insights</h3>
+            <p>Automatically extracted trends</p>
+          </div>
+        </div>
+        
+        <div class="insights-grid">
+          <div class="insight-box box-positive">
+            <div class="insight-title text-positive">
+              <div class="i-circle ic-pos"><i data-lucide="thumbs-up"></i></div>
+              Top Positive Highlights
+            </div>
+            <ul class="insight-list">
+              <li>
+                <span class="bullet b-pos"></span>
+                <div>
+                  <strong>Great Build Quality</strong>
+                  <p>Mentioned in 840 recent reviews</p>
+                </div>
+              </li>
+              <li>
+                <span class="bullet b-pos"></span>
+                <div>
+                  <strong>Fast Shipping</strong>
+                  <p>Mentioned in 620 recent reviews</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="insight-box box-negative">
+            <div class="insight-title text-negative">
+              <div class="i-circle ic-neg"><i data-lucide="thumbs-down"></i></div>
+              Top Recurring Complaints
+            </div>
+            <ul class="insight-list">
+              <li>
+                <span class="bullet b-neg"></span>
+                <div class="flex-1">
+                  <div class="flex-between">
+                    <strong>Late Delivery</strong>
+                    <span class="subtext">340 mentions</span>
+                  </div>
+                  <div class="progress-bar mini"><div class="progress-fill fill-negative" style="width: 60%;"></div></div>
+                </div>
+              </li>
+              <li>
+                <span class="bullet b-neg"></span>
+                <div class="flex-1">
+                  <div class="flex-between">
+                    <strong>Damaged Packaging</strong>
+                    <span class="subtext">150 mentions</span>
+                  </div>
+                  <div class="progress-bar mini"><div class="progress-fill fill-negative" style="width: 30%;"></div></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews Table -->
+      <div class="card table-card">
+        <div class="table-header">
+          <div>
+            <h3>Recent Feedback</h3>
+            <p>Real-time pulse of customer reviews</p>
+          </div>
+          <div class="table-filters">
+            <div class="select-wrapper">
+              <select>
+                <option>All Platforms</option>
+                <option>Amazon</option>
+                <option>Flipkart</option>
+              </select>
+              <i data-lucide="chevron-down" class="dropdown-icon"></i>
+            </div>
+            <div class="select-wrapper">
+              <select>
+                <option>All Sentiments</option>
+                <option>Positive</option>
+                <option>Neutral</option>
+              </select>
+              <i data-lucide="filter" class="dropdown-icon"></i>
+            </div>
+          </div>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Platform</th>
+                <th>Rating</th>
+                <th>Sentiment</th>
+                <th>Review Snippet</th>
+                <th class="text-right">Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="user-inline"><div class="u-icon">S</div> Sarah J.</div>
+                </td>
+                <td><span class="badge badge-platform pl-amazon">Amazon</span></td>
+                <td>
+                  <div class="stars">★★★★★</div>
+                </td>
+                <td><span class="badge badge-positive">Positive</span></td>
+                <td class="review-text">"Absolutely love the quality. Exceeded my expectations!"</td>
+                <td class="text-right subtext">2 hrs ago</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="user-inline"><div class="u-icon">R</div> Rahul M.</div>
+                </td>
+                <td><span class="badge badge-platform pl-flipkart">Flipkart</span></td>
+                <td>
+                  <div class="stars stars-2">★★☆☆☆</div>
+                </td>
+                <td><span class="badge badge-negative">Negative</span></td>
+                <td class="review-text">"Delivery was delayed by 3 days. Packaging was damaged."</td>
+                <td class="text-right subtext">4 hrs ago</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="user-inline"><div class="u-icon">E</div> Emily R.</div>
+                </td>
+                <td><span class="badge badge-platform pl-shopify">Shopify</span></td>
+                <td>
+                  <div class="stars stars-4">★★★★☆</div>
+                </td>
+                <td><span class="badge badge-positive">Positive</span></td>
+                <td class="review-text">"Great product, but customer service could be a bit faster."</td>
+                <td class="text-right subtext">5 hrs ago</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
 </html>
